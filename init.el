@@ -15,7 +15,7 @@
 (defun scratch-new () (interactive) (switch-to-buffer (generate-new-buffer "*scratch*")))
 (defun region-prefix () (interactive) (let* ((region-text (when (use-region-p) (buffer-substring-no-properties (region-beginning) (region-end))) (keys (read-key-sequence-vector nil t)) (cmd (key-binding keys t))) (if (and region-text cmd) (minibuffer-with-setup-hook (lambda () (insert region-text) (goto-char (point-max))) (call-interactively cmd)) (when cmd (call-interactively cmd))))))
 (defalias 'atoi #'string-to-number)
-(defalias 'itoa #'number-string)
+(defalias 'itoa #'number-to-string)
 (defmacro $ (var) `(getenv ,(symbol-name var)))
 (global-set-key (kbd "C-c w") 'xclip-save)
 (global-set-key (kbd "C-c y") 'xclip-yank)
