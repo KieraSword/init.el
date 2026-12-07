@@ -13,7 +13,7 @@
 (defun xclip-yank () (interactive) (shell-command "xclip -selection clipboard -out -d :0" t))
 (defun bash () (interactive) (term "/bin/bash"))
 (defun scratch-new () (interactive) (switch-to-buffer (generate-new-buffer "*scratch*")))
-(defun region-prefix () (interactive) (let* ((region-text (when (use-region-p) (buffer-substring-no-properties (region-beginning) (region-end))) (keys (read-key-sequence-vector nil t)) (cmd (key-binding keys t))) (if (and region-text cmd) (minibuffer-with-setup-hook (lambda () (insert region-text)) (goto-char (point-max))) (call-interactively cmd)) (when cmd (call-interactively cmd))))))
+(defun region-prefix () (interactive) (let* ((region-text (when (use-region-p) (buffer-substring-no-properties (region-beginning) (region-end)))) (keys (read-key-sequence-vector nil t)) (cmd (key-binding keys t))) (if (and region-text cmd) (minibuffer-with-setup-hook (lambda () (insert region-text) (goto-char (point-max))) (call-interactively cmd)) (when cmd (call-interactively cmd)))))
 (defalias 'atoi #'string-to-number)
 (defalias 'itoa #'number-to-string)
 (defmacro $ (var) `(getenv ,(symbol-name var)))
