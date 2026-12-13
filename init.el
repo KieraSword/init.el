@@ -13,7 +13,7 @@
 (defun xclip-yank () (interactive) (shell-command "xclip -selection clipboard -out -d :0" t))
 (defun bash () (interactive) (term "/bin/bash"))
 (defun scratch-new () (interactive) (switch-to-buffer (generate-new-buffer "*scratch*")))
-(defun scrap-file () (interactive) (if (buffer-file-name) (when (yes-or-no-p "Really scrap file" (buffer-file-name) "?") (delete-file (buffer-file-name) (kill-buffer)))))
+(defun scrap-file () (interactive) (if (buffer-file-name) (when (yes-or-no-p (concat "Really scrap file" (buffer-file-name) "?")) (delete-file (buffer-file-name)) (kill-buffer))))
 (defun region-prefix () (interactive) (let* ((region-text (when (use-region-p) (buffer-substring-no-properties (region-beginning) (region-end)))) (keys (read-key-sequence-vector nil t)) (cmd (key-binding keys t))) (if (and region-text cmd) (minibuffer-with-setup-hook (lambda () (insert region-text) (goto-char (point-max))) (call-interactively cmd)) (when cmd (call-interactively cmd)))))
 (defun atoi (str) (truncate (string-to-number str)))
 (defun itoa (val &optional str) (let ((gen (number-to-string (truncate val)))) (if str (set str gen)) gen))
