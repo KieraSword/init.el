@@ -1,6 +1,7 @@
 (setq f nil)
 (setq true t)
 (setq false f)
+(setq term-term-name (getenv "TERM"))
 (defun isdigit (ch) (and (>= ch ?0) (<= ch ?9)))
 (defun isalpha (ch) (or (and (>= ch ?A) (<= ch ?Z)) (and (>= ch ?a) (<= ch ?z))))
 (defun time (&optional tloc) (let ((now (floor (float-time)))) (if tloc (set tloc now)) now))
