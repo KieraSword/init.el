@@ -40,6 +40,7 @@
 (add-to-list 'auto-mode-alist '("\\.pdf\\'" . doc-view-mode))
 (add-to-list 'auto-mode-alist '("\\.cl\\'" . common-lisp-mode))
 (add-to-list 'auto-mode-alist '("\\.json\\'" . json-mode))
+(add-to-list 'display-buffer-alist ("\\*Proced\\*" (display-buffer-reuse-window display-buffer-same-window)))
 (windmove-default-keybindings)
 (display-time-mode)
 (display-battery-mode)
