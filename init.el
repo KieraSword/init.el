@@ -22,7 +22,7 @@
 (defalias 'atof #'string-to-number)
 (defalias 'ftoa #'number-to-string)
 (defmacro $ (var) `(getenv ,(symbol-name var)))
-(define-minor-mode mac-mode :init-value nil (if mac-mode (progn (cua-mode 1) (windmove-default-keybindings 'meta)) (progn (cua-mode -1) (windmove))))
+(define-minor-mode mac-mode "" :init-value nil (if mac-mode (progn (cua-mode 1) (windmove-default-keybindings 'meta)) (progn (cua-mode -1) (windmove))))
 (define-derived-mode json-mode js-mode "JSON" (define-key json-mode-map [menu-bar javascript] nil) (define-key json-mode-map [menu-bar JSON] (cons "JSON" (make-sparse-keymap "JSON"))) (define-key json-mode-map [menu-bar JSON pretty-print] '(menu-item "Pretty-Print" json-pretty-print-buffer :help "Format JSON buffer")))
 (global-set-key (kbd "C-c w") 'xclip-save)
 (global-set-key (kbd "C-c y") 'xclip-yank)
