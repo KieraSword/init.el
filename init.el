@@ -42,6 +42,7 @@
 (add-to-list 'auto-mode-alist '("\\.json\\'" . json-mode))
 (add-to-list 'display-buffer-alist '("\\*Proced\\*" (display-buffer-reuse-window display-buffer-same-window)))
 (windmove-default-keybindings)
+(windmove-default-keybindings 'meta)
 (display-time-mode)
 (display-battery-mode)
 (url-handler-mode)
